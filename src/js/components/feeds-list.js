@@ -8,7 +8,7 @@ import './export-feeds.js';
 const styles = /* css */ `
   :host {
     display: block;
-    --list-item-height: 64px;
+    --list-item-height: 4rem;
   }
 
   .actions-container {
@@ -290,7 +290,7 @@ class FeedsList extends HTMLElement {
 
   #handleImportDialogOpen = () => {
     try {
-      this.#importFeedsEl.shadowRoot.querySelector('a-tab-group').selectTabByIndex(0);
+      this.#importFeedsEl.shadowRoot.querySelector('tab-group').selectTabByIndex(0);
       this.#importFeedsEl.shadowRoot.querySelector('textarea').value = '';
     } catch {
       // Fail silently

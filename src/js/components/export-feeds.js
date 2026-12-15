@@ -5,7 +5,6 @@ import { stringifyJSON } from '../utils/stringify-json.js';
 const styles = /* css */ `
   :host {
     display: block;
-    max-width: 500px;
   }
 
   #exportCode {

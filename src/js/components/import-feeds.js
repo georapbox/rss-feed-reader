@@ -5,7 +5,6 @@ import { canParseURL } from '../utils/canParseURL.js';
 const styles = /* css */ `
   :host {
     display: block;
-    max-width: 500px;
   }
 
   files-dropzone {
@@ -23,24 +22,30 @@ const styles = /* css */ `
     }
   }
 
-  a-tab:focus-visible {
+  tab-trigger:focus-visible {
     outline: 0;
     transition: box-shadow 0.15s ease-in-out;
     box-shadow: var(--focus-ring) inset;
   }
 
-  a-tab-group::part(tabs) {
+  tab-group::part(tablist) {
     display: flex;
     padding: 0;
+    scrollbar-width: none;
   }
 
-  a-tab-group a-tab {
+  tab-trigger {
     flex: 1;
     text-align: center;
     border-bottom: 3px solid transparent;
   }
 
-  a-tab-group a-tab::part(base) {
+  tab-trigger[selected] {
+    border-color: var(--primary-color);
+    color: var(--body-color);
+  }
+
+  tab-trigger::part(base) {
     display: inline-flex;
     justify-content: center;
     width: 100%;
@@ -48,16 +53,12 @@ const styles = /* css */ `
     text-align: center;
   }
 
-  a-tab-group a-tab[selected] {
-    border-color: var(--primary-color);
-  }
-
-  a-tab-group a-tab[selected]::part(base) {
-    color: var(--body-color);
+  tab-trigger[selected]::part(label) {
+    text-decoration: none;
   }
 
   textarea {
-    min-height: 93px !important;
+    min-height: 5.875rem !important;
   }
 `;
 
@@ -66,9 +67,9 @@ const template = document.createElement('template');
 template.innerHTML = /* html */ `
   <style>${styles}</style>
 
-  <a-tab-group no-scroll-controls>
-    <a-tab slot="tab" role="heading">From file</a-tab>
-    <a-tab-panel slot="panel">
+  <tab-group tablist-label="Import feeds method">
+    <tab-trigger>From file</tab-trigger>
+    <tab-panel>
       <div class="px-3 my-1">
         <files-dropzone accept="application/json">
           Drag 'n' drop a file, or click to select file to import
@@ -76,16 +77,16 @@ template.innerHTML = /* html */ `
           <small><em>(Only JSON files are allowed)</em></small>
         </files-dropzone>
       </div>
-    </a-tab-panel>
+    </tab-panel>
 
-    <a-tab slot="tab" role="heading">From text</a-tab>
-    <a-tab-panel slot="panel">
+    <tab-trigger>From text</tab-trigger>
+    <tab-panel>
       <form name="import-form" class="px-3 my-1">
         <textarea class="form-control mb-3" id="import-data" name="import-data" cols="42" placeholder="Enter the JSON data to import" required></textarea>
         <button type="submit" class="btn btn-primary w-100">Submit</button>
       </form>
-    </a-tab-panel>
-  </a-tab-group>
+    </tab-panel>
+  </tab-group>
 `;
 
 class ImportFeeds extends HTMLElement {
@@ -108,7 +109,7 @@ class ImportFeeds extends HTMLElement {
 
   connectedCallback() {
     this.#dropzoneEl.addEventListener(
-      'files-dropzone-drop-accepted',
+      'dropzone-drop-accepted',
       this.#handleFilesDropzoneDropAccepted
     );
     this.#importForm.addEventListener('submit', this.#handleImportFormSubmit);
@@ -116,7 +117,7 @@ class ImportFeeds extends HTMLElement {
 
   disconnectedCallback() {
     this.#dropzoneEl.removeEventListener(
-      'files-dropzone-drop-accepted',
+      'dropzone-drop-accepted',
       this.#handleFilesDropzoneDropAccepted
     );
     this.#importForm.removeEventListener('submit', this.#handleImportFormSubmit);

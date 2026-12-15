@@ -4,7 +4,7 @@ import { canParseURL } from '../utils/canParseURL.js';
 
 const styles = /* css */ `
   :host {
-    --input-height: 42px;
+    --input-height: 2.625rem;
     display: block;
   }
 `;

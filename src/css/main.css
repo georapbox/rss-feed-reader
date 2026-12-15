@@ -6,6 +6,10 @@
   --skeleton-color: var(--bs-gray-300);
 }
 
+:root:has(feed-reader[feed-url]) {
+  overflow-y: hidden;
+}
+
 body {
   background-color: var(--body-bg);
   color: var(--body-color);
@@ -151,7 +155,7 @@ modal-element:not(:defined) {
 }
 
 modal-element {
-  --modal-width: fit-content;
+  /*--modal-width: 28rem;*/
   --modal-border-radius: var(--bs-border-radius);
   --modal-background-color: var(--body-bg);
   --modal-border-width: 0;
